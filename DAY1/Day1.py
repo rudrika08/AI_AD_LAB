@@ -48,6 +48,7 @@ plt.title("Sepal Length vs Petal Length")
 plt.show()
 
 plt.figure(figsize=(8,6))
-sns.heatmap(df_scaled.select_dtypes(include=[np.number]).corr(), annot=True, cmap="coolwarm")
+numeric_corr = df_scaled.select_dtypes(include=[np.number]).corr()
+sns.heatmap(numeric_corr, annot=True, cmap="coolwarm")
 plt.title("Correlation Heatmap")
 plt.show()
